@@ -17,6 +17,19 @@ public class Hangman {
         Random rand = new Random();
         String word = words.get(rand.nextInt(words.size()));
         System.out.println(word);
+        List<Character> guessedLetters = new ArrayList<>();
+        printWordCharacters(word, guessedLetters);
+    }
+
+    private static void printWordCharacters(String word, List<Character> guessedLetters) {
+        for (int i = 0; i < word.length(); i++) {
+           if (guessedLetters.contains(word.charAt(i))) {
+              System.out.print(word.charAt(i));
+            } else {
+                System.out.print("_");
+            }
+            System.out.print("\n");
+        }
     }   
 }
 
