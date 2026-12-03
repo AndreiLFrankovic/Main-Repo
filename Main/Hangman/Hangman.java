@@ -26,8 +26,8 @@ public class Hangman {
 
     private static void getGuessedLettersInput(Scanner userInput, String word, List<Character> guessedLetters) {
         while (true) {
-            System.out.println("Please enter a letter: ");
-
+           
+            System.out.println("\nPlease enter a letter: ");
             String guessedLettersInput = userInput.nextLine();
             if (guessedLettersInput.isEmpty()) {
                 continue;
@@ -35,6 +35,7 @@ public class Hangman {
 
             guessedLetters.add(guessedLettersInput.charAt(0));
             printWordCharacters(word, guessedLetters);
+             
         }
     }
     private static void printWordCharacters(String word, List<Character> guessedLetters) {
@@ -46,6 +47,7 @@ public class Hangman {
             }
             System.out.print(" ");
         }
+        System.out.print("\n");
     }   
 }
 
