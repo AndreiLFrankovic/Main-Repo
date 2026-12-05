@@ -19,8 +19,8 @@ public class Hangman {
         scanner.close();
 
         Random rand = new Random();
-        String word = words.get(rand.nextInt(words.size()));
-        System.out.println(word);
+        System.out.println(words);
+        String word = words.get(rand.nextInt(words.size())).toLowerCase();
 
         List<Character> playerGuesses = new ArrayList<>();
         int wrongCount = 0;
@@ -54,37 +54,34 @@ public class Hangman {
     public static void printHangedMan(int wrongCount) {
         System.out.println("_______");
         System.out.println("|      |");
-        if (wrongCount >= 0) {
-            System.out.println("O");
-        } else if (wrongCount >= 1) {
-
-            System.out.println("O");
+        if (wrongCount >= 1) 
+            {
+            System.out.println("       O");
         }
-        if (wrongCount >= 2) {
-            System.out.println("\\");
-        } else if (wrongCount >= 3) {
-
-            System.out.println("/");
+        if (wrongCount >= 2) 
+            {
+            System.out.println("      /|");
         }
-    }
-
-    {
-        if (wrongCount >= 4) {
-            System.out.println(" |");
-
+        if (wrongCount >= 3)
+             {
+            System.out.println("       |");
         }
-        if (wrongCount >= 5) {
-            System.out.println("/  ");
-        } else if (wrongCount >= 6) {
-
-            System.out.println("\\");
-        } else {
-            System.out.println("");
+        if (wrongCount >= 4)
+             {
+            System.out.println("      / ");
+        }
+        if (wrongCount >= 5) 
+            {
+            System.out.println("     / ");
+        }
+        if (wrongCount >= 6)
+             {
+            System.out.println("_______");
         }
     }
 
     private static boolean getPlayerGuess(Scanner keyboard, String word, List<Character> playerGuesses) {
-        System.out.println("Enter your guess (single letter): ");
+        System.out.println("Enter your guess: ");
         String letterGuess = keyboard.nextLine();
         playerGuesses.add(letterGuess.charAt(0));
 
@@ -105,6 +102,6 @@ public class Hangman {
         }
         System.out.println();
 
-        return (word.length() == correctCount);
+        return (word.length) == correctCount;
     }
 }
