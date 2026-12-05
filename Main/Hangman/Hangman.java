@@ -1,3 +1,36 @@
+// Andrei Frankovic
+//
+// Hangman
+// This progam picks a random word from words.txt and you guess it one letter
+// at a time. You can play again and it keeps your wins and losses.
+//
+// The words file is read one line at a time. It needs to have atleast one
+// word. The game picks a word and makes it lowercase so guesses match.
+// Each round starts with no guesses and wrongCount at zero. Correct letters
+// show up in the word, wrong letters add to the drawing. You get six wrong
+// guesses before you lose. Repeated guesses and other input dont count.
+//
+// playAgain is a boolean, it can be true or false. True keeps the game going
+// and answering y, upper or lower case, lets you start another round. The win
+// and loss totals stay between rounds but the guesses start over for each word.
+// getPlayerGuess returns true if the letter is in the word and false if not.
+// The ! before it means not, so a false answer adds to wrongCount. isWordGuessed
+// checks if all the letters were found. The || means or. Continue asks again
+// and break ends the round.
+//
+// main starts the game, reads the words and runs rounds. args could hold
+// extra info when starting the program but this game does not use it.
+// printHangedMan uses wrongCount to decide what parts of the drawing to show.
+// getPlayerGuess uses keyboard to read input, word is the answer and
+// playerGuesses keeps track of letters you already tried. trim takes off
+// spaces at the ends. toLowerCase makes the guess lowercase. It only allows
+// one letter. charAt(0) gets the first character, at spot zero, after checking
+// the input. Character.isLetter checks that it is a letter. It rejects repeats
+// and returns true if that letter is in the word.
+// printWordState gets the answer word and playerGuesses list. It shows letters
+// you got and blanks for the rest.
+// isWordGuessed also gets the word and playerGuesses list. It checks all the
+// letters and returns true when you got them all.
 package Hangman;
 
 import java.io.File;
