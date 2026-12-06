@@ -2,7 +2,8 @@
 package TypingSpeedTester;
 
 import java.util.concurrent.TimeUnit;
-
+import java.util.Scanner;
+import java.util.Random;
 public class TypingSpeedTester {
     public static void main(String[] args) throws InterruptedException {
         String words[] =
@@ -18,6 +19,9 @@ public class TypingSpeedTester {
              "Ship", "Submarine", "Rocket", "Satellite", "Planet", "Star", "Galaxy", "Universe",
              "Music", "Song", "Melody", "Harmony", "Rhythm"
         };
+        Random random = new Random();
+        String randomWord = words[random.nextInt(words.length)];
+        System.out.println(randomWord);
         System.out.println("Welcome to the Typing Speed Tester!");
         System.out.println("After the countdown ends. Please type the following sentence as quickly and accurately as possible:");
         System.out.println("5");
@@ -31,7 +35,7 @@ public class TypingSpeedTester {
         System.out.println("1");
         TimeUnit.SECONDS.sleep(1);
         System.out.println("GO!");
-
+        
 
     }
 }
