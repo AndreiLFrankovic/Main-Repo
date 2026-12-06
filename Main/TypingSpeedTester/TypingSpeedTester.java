@@ -4,6 +4,7 @@ package TypingSpeedTester;
 import java.util.concurrent.TimeUnit;
 import java.util.Scanner;
 import java.util.Random;
+import java.time.LocalTime;
 public class TypingSpeedTester {
     public static void main(String[] args) throws InterruptedException {
         String words[] =
@@ -34,12 +35,18 @@ public class TypingSpeedTester {
         TimeUnit.SECONDS.sleep(1);
         System.out.println("GO!");
         Random random = new Random();
-        for (int i = 0; i < 11; i++) {
+        for (int i = 0; i < 15; i++) {
             String randomWord = words[random.nextInt(words.length)];
             System.out.print(randomWord + " ");
         }
-       
-        
+        System.out.println();
+        double stopwatch =LocalTime.now().toNanoOfDay();
+        Scanner scanner = new Scanner(System.in);
+        String userInput = scanner.nextLine();
+        double stopwatchEnd = LocalTime.now().toNanoOfDay();
+        double timeElapsed = stopwatchEnd - stopwatch;
+        double timeElapsedConverter = timeElapsed / 1000000000;
+        System.out.println(timeElapsedConverter);
 
     }
 }
