@@ -1,9 +1,23 @@
 
 package TypingSpeedTester;
+
 import java.util.concurrent.TimeUnit;
 
 public class TypingSpeedTester {
     public static void main(String[] args) throws InterruptedException {
+        String words[] =
+        {
+            "Envelope", "Hare", "Pineapple", "Giraffe", "Computer", 
+            "Keyboard", "Mouse", "Monitor", "Programming", "Java", 
+            "Python", "C++", "JavaScript", "HTML", "CSS", "Database",
+             "Algorithm", "Function", "Variable", "Loop", "Array", "String", 
+             "Integer", "Boolean", "Object", "Fruit", "Vegetable", "Animal", "Bird", "Fish", "Reptile",
+             "Mammal", "Insect", "Flower", "Tree", "Mountain", "River", "Ocean", "Desert", "Forest", "Rain", 
+             "Snow", "Sunshine", "Thunderstorm", "Lightning", "Rainbow",
+             "Car", "Bicycle", "Motorcycle", "Bus", "Train", "Airplane", "Boat", 
+             "Ship", "Submarine", "Rocket", "Satellite", "Planet", "Star", "Galaxy", "Universe",
+             "Music", "Song", "Melody", "Harmony", "Rhythm"
+        };
         System.out.println("Welcome to the Typing Speed Tester!");
         System.out.println("After the countdown ends. Please type the following sentence as quickly and accurately as possible:");
         System.out.println("5");
