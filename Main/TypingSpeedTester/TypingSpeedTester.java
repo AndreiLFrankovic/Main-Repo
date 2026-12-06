@@ -46,7 +46,9 @@ public class TypingSpeedTester {
         double stopwatchEnd = LocalTime.now().toNanoOfDay();
         double timeElapsed = stopwatchEnd - stopwatch;
         double timeElapsedConverter = timeElapsed / 1000000000;
-        System.out.println(timeElapsedConverter);
-
+        int numberOfWords = userInput.length();
+        //Formula for WPM is (x char / 5) / 1 min = y WPM  
+        int wpm = (int) ((((double) numberOfWords / 5) / timeElapsedConverter) * 60);
+        System.out.println("Your typing speed is: " + wpm + " words per minute.");
     }
 }
