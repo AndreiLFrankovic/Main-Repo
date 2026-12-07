@@ -76,8 +76,8 @@ public class TypingSpeedTester {
                         correctCharacters++;
                     }
                 }
-                double accuracy = ((double) correctCharacters / sentence.length()) * 100;
-
+                double accuracy1 = ((double) correctCharacters / sentence.length()) * 100;
+                double accuracy = Math.round(accuracy1);
                 System.out.println("Your accuracy is: " + accuracy + "%");
                 System.out.println("Your typing speed is: " + wpm + " words per minute!");
                 scores.add(wpm + " words per minute with " + accuracy + "% accuracy.");
