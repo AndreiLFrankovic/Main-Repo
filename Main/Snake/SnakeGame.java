@@ -37,7 +37,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         setPreferredSize(new Dimension(this.boardWidth, this.boardHeight));
         setBackground(Color.BLACK);  
         addKeyListener(this);
-        setFocusable(True);
+        setFocusable(true);
 
         snakeHead = new Tile(5, 5);
         food = new Tile(10, 10);
