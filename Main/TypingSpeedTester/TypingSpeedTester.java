@@ -70,13 +70,17 @@ public class TypingSpeedTester {
                 // Formula for WPM is (x characters / 5) / elapsed minutes
                 int wpm = (int) ((((double) numberOfWords / 5) / timeElapsedConverter) * 60);
 
+                String sentenceWithoutSpaces = sentence.replaceAll("\\s+", "");
+                String userInputWithoutSpaces = userInput.replaceAll("\\s+", "");
                 int correctCharacters = 0;
-                for (int i = 0; i < Math.min(userInput.length(), sentence.length()); i++) {
-                    if (userInput.charAt(i) == sentence.charAt(i)) {
+                for (int i = 0; i < Math.min(userInputWithoutSpaces.length(), sentenceWithoutSpaces.length()); i++) 
+                    {
+                    
+                        if (userInputWithoutSpaces.charAt(i) == sentenceWithoutSpaces.charAt(i)) {
                         correctCharacters++;
                     }
                 }
-                double accuracy1 = ((double) correctCharacters / sentence.length()) * 100;
+                double accuracy1 = ((double) correctCharacters / sentenceWithoutSpaces.length()) * 100;
                 double accuracy = Math.round(accuracy1);
                 System.out.println("Your accuracy is: " + accuracy + "%");
                 System.out.println("Your typing speed is: " + wpm + " words per minute!");
