@@ -23,6 +23,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     int tileSize = 25;
 
     Tile snakeHead;
+    ArrayList<Tile> snakeBody;
     Tile food;
     Random random;
 
@@ -40,6 +41,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         setFocusable(true);
 
         snakeHead = new Tile(5, 5);
+        snakeBody = new ArrayList<Tile>();
         food = new Tile(10, 10);
         random = new Random();
         placeFood();
@@ -75,15 +77,31 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         //Snake
         g.setColor(Color.green);
         g.fillRect(snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize);
+        //Body
+        for (int i = 0; i < snakeBody.size(); i++)
+        {
+            Tile snakePart = snakeBody.get(i);
+            g.fillRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize);
+        }
     }
     public void placeFood()
     {
         food.x = random.nextInt(boardWidth/tileSize);
         food.y = random.nextInt(boardHeight/tileSize);
     }
+    public boolean collision(Tile tile1, Tile tile2)
+
+    {
+        return tile1.x == tile2.x && tile1.y  == tile2.y;
+    }
     public void move()
     {
         //For the head of the snake
+        if (collision(snakeHead, food))
+        {
+            snakeBody.add(new Tile(food.x, food.y));
+            placeFood();
+        }
         snakeHead.x += velocityX;
         snakeHead.y += velocityY;
     }
@@ -94,22 +112,22 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     }
       @Override
     public void keyReleased(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_UP)
+        if (e.getKeyCode() == KeyEvent.VK_UP && velocityY != 1)
         {
             velocityX = 0;
             velocityY = -1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_DOWN)
+        if (e.getKeyCode() == KeyEvent.VK_DOWN && velocityY != -1)
         {
             velocityX = 0;
             velocityY = 1;
         }
-         if (e.getKeyCode() == KeyEvent.VK_RIGHT)
+         if (e.getKeyCode() == KeyEvent.VK_RIGHT && velocityX != 1)
         {
             velocityX = 1;
             velocityY = 0;
         }
-          if (e.getKeyCode() == KeyEvent.VK_LEFT)
+          if (e.getKeyCode() == KeyEvent.VK_LEFT && velocityX != -1)
         {
             velocityX = -1;
             velocityY = 0;
