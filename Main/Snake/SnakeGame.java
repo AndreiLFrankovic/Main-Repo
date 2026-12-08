@@ -24,7 +24,7 @@ public class SnakeGame extends JPanel {
     Tile snakeHead;
     public SnakeGame(int boardWidth, int boardHeight) {
         this.boardWidth = boardWidth;
-        this.boardWidth = boardWidth;
+        this.boardHeight = boardHeight;
         setBackground(Color.DARK_GRAY);
         setPreferredSize(new Dimension(this.boardWidth, this.boardHeight));
 
@@ -38,6 +38,14 @@ public class SnakeGame extends JPanel {
     }
     public void draw(Graphics g) 
     {
+        for (int i = 0; i < boardWidth/tileSize; i++)
+        {
+            g.setColor(Color.BLACK);
+            g.drawLine(i*tileSize, 0, i*tileSize, boardHeight);
+            
+            g.drawLine(0, i*tileSize, boardWidth, i*tileSize);
+            
+        }
         g.setColor(Color.green);
         g.fillRect(snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize);
     }
