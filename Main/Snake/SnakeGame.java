@@ -66,6 +66,6 @@ public class SnakeGame extends JPanel {
     public void placeFood()
     {
         food.x = random.nextInt(boardWidth/tileSize);
-         food.y= random.nextInt(boardHeight/tileSize);  
+        food.y = random.nextInt(boardHeight/tileSize);
     }
 }
