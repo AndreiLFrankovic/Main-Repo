@@ -47,7 +47,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         velocityX = 0;
         velocityY = 0;
 
-        gameLoop = new Timer(100, this);
+        gameLoop = new Timer(255, this);
         gameLoop.start();
 
  
