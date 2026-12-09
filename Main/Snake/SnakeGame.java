@@ -49,7 +49,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         velocityX = 0;
         velocityY = 0;
 
-        gameLoop = new Timer(255, this);
+        gameLoop = new Timer(100, this);
         gameLoop.start();
 
  
@@ -83,6 +83,12 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
             Tile snakePart = snakeBody.get(i);
             g.fillRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize);
         }
+
+         for (int i  = 0; i < snakeBody.size(); i++)
+        {
+            Tile snakePart = snakeBody.get(i);
+            g.fillRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize);
+        }
     }
     public void placeFood()
     {
@@ -96,12 +102,14 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     }
     public void move()
     {
+        //
         //For the head of the snake
         if (collision(snakeHead, food))
         {
             snakeBody.add(new Tile(food.x, food.y));
             placeFood();
         }
+       
         snakeHead.x += velocityX;
         snakeHead.y += velocityY;
     }
