@@ -30,6 +30,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     Timer gameLoop;
     int velocityX;
     int velocityY;
+    boolean gameOver = false;   
 
     SnakeGame(int boardWidth, int boardHeight) {
         this.boardWidth = boardWidth;
@@ -109,9 +110,24 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
             snakeBody.add(new Tile(food.x, food.y));
             placeFood();
         }
-       
+       for (int i = snakeBody.size()-1; i >= 0; i--)
+       {
+        Tile snakePart = snakeBody.get(i);
+        if (i == 0)
+        {
+            snakePart.x = snakeHead.x;
+            snakePart.y = snakeHead.y;
+        }
+        else
+        {
+            Tile prevSnakePart = snakeBody.get(i-1);
+            snakePart.x = prevSnakePart.x;
+            snakePart.y = prevSnakePart.y;
+        }
+       }
         snakeHead.x += velocityX;
         snakeHead.y += velocityY;
+        //Game Over
     }
     @Override
     public void actionPerformed(ActionEvent e) {
