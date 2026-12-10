@@ -8,7 +8,6 @@ import javax.swing.*;
 //Things to add:
 //Highscors in the top left
 //Make it so that apples cant spawn on snake
-//Make the borders acutally work
 public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     private class Tile 
     {
@@ -34,6 +33,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     int velocityX;
     int velocityY;
     boolean gameOver = false;   
+    int highScore = 0;
 
     SnakeGame(int boardWidth, int boardHeight) {
         this.boardWidth = boardWidth;
@@ -81,16 +81,16 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
             g.fill3DRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize, true);
         }
         g.setFont(new Font("Arial", Font.PLAIN, 16));
+        g.setColor(Color.WHITE);
+        g.drawString("Score: " + snakeBody.size(), tileSize - 16, tileSize);
+        g.setColor(Color.YELLOW);
+        g.drawString("High Score: " + highScore, tileSize - 16, tileSize + 20);
+
         if (gameOver)
         {
             g.setColor(Color.red);
-            g.drawString("Game Over: " + String.valueOf(snakeBody.size()), tileSize -16, tileSize);
-            g.drawString("Press R to play again", tileSize -16, tileSize + 20);
-
-        }
-        else
-        {
-            g.drawString("Score: " + String.valueOf(snakeBody.size()), tileSize -16, tileSize);
+            g.drawString("Game Over", tileSize - 16, tileSize + 40);
+            g.drawString("Press R to play again", tileSize - 16, tileSize + 60);
         }
 
     }
@@ -111,6 +111,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         if (collision(snakeHead, food))
         {
             snakeBody.add(new Tile(food.x, food.y));
+            highScore = Math.max(highScore, snakeBody.size());
             placeFood();
         }
        for (int i = snakeBody.size()-1; i >= 0; i--)
