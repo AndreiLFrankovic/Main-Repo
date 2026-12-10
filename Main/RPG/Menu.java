@@ -1,5 +1,6 @@
 package RPG;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -10,15 +11,29 @@ public class Menu {
         int boardHeight = boardWidth;
 
         JFrame frame = new JFrame("RPG");
-        JPanel RPG = new JPanel();
+        JPanel rpgPanel = new JPanel();
+        JButton snakeButton = new JButton("Play RPG");
 
-        frame.add(RPG);
+        snakeButton.addActionListener(e -> openSnakeGame(boardWidth, boardHeight));
+        rpgPanel.add(snakeButton);
+        frame.add(rpgPanel);
         frame.setSize(boardWidth, boardHeight);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
-        RPG.requestFocus();
+    }
+
+    private static void openSnakeGame(int boardWidth, int boardHeight) {
+        JFrame snakeFrame = new JFrame("RPG");
+        RPG snakeGame = new RPG(boardWidth, boardHeight);
+        snakeFrame.add(snakeGame);
+        snakeFrame.pack();
+        snakeFrame.setLocationRelativeTo(null);
+        snakeFrame.setResizable(false);
+        snakeFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        snakeFrame.setVisible(true);
+        snakeGame.requestFocusInWindow();
     }
 }
 
