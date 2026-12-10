@@ -72,22 +72,13 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
          g.fill3DRect(food.x * tileSize, food.y * tileSize, tileSize, tileSize, true);  
 
         //Snake
-        g.setColor(new Color(0, 100, 0));
- 
-      
-        //Body
-        
-         g.fill3DRect(snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize, true);
-        for (int i = 0; i < snakeBody.size(); i++)
-        {
-            Tile snakePart = snakeBody.get(i);
-        g.fill3DRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize, true);
-        }
+        g.setColor(new Color(0, 70, 0));
+        g.fill3DRect(snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize, true);
 
-         for (int i  = 0; i < snakeBody.size(); i++)
-        {
+        g.setColor(new Color(0, 130, 0));
+        for (int i = 0; i < snakeBody.size(); i++) {
             Tile snakePart = snakeBody.get(i);
-            g.fillRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize);
+            g.fill3DRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize, true);
         }
         g.setFont(new Font("Arial", Font.PLAIN, 16));
         if (gameOver)
