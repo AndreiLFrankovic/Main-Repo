@@ -62,31 +62,22 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     }
     public void draw(Graphics g) 
     {
-      //  for (int i = 0; i < boardWidth/tileSize; i++)
-        //{
-            //Grid
-          
-        //    g.drawLine(i*tileSize, 0, i*tileSize, boardHeight);
-            
-       //     g.drawLine(0, i*tileSize, boardWidth, i*tileSize);
-            
-     //   }
+     
         //Food
         g.setColor(Color.red);
-       // g.fillRect(food.x * tileSize, food.y * tileSize, tileSize, tileSize);
+     
          g.fill3DRect(food.x * tileSize, food.y * tileSize, tileSize, tileSize, true);  
 
         //Snake
         g.setColor(new Color(0, 100, 0));
-       // g.fillRect(snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize);
-       
+ 
+      
         //Body
         
          g.fill3DRect(snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize, true);
         for (int i = 0; i < snakeBody.size(); i++)
         {
             Tile snakePart = snakeBody.get(i);
-        //    g.fillRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize);
         g.fill3DRect(snakePart.x * tileSize, snakePart.y * tileSize, tileSize, tileSize, true);
         }
 
@@ -169,22 +160,22 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     }
       @Override
     public void keyReleased(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_UP && velocityY != 1)
+        if (e.getKeyCode() == KeyEvent.VK_W && velocityY != 1)
         {
             velocityX = 0;
             velocityY = -1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_DOWN && velocityY != -1)
+        if (e.getKeyCode() == KeyEvent.VK_S && velocityY != -1)
         {
             velocityX = 0;
             velocityY = 1;
         }
-         if (e.getKeyCode() == KeyEvent.VK_RIGHT && velocityX != 1)
+         if (e.getKeyCode() == KeyEvent.VK_D && velocityX != 1)
         {
             velocityX = 1;
             velocityY = 0;
         }
-          if (e.getKeyCode() == KeyEvent.VK_LEFT && velocityX != -1)
+          if (e.getKeyCode() == KeyEvent.VK_A && velocityX != -1)
         {
             velocityX = -1;
             velocityY = 0;
