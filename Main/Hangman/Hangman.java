@@ -1,36 +1,30 @@
 // Andrei Frankovic
 //
 // Hangman
+
+//What is it
 // This progam picks a random word from words.txt and you guess it one letter
-// at a time. You can play again and it keeps your wins and losses.
-//
-// The words file is read one line at a time. It needs to have atleast one
-// word. The game picks a word and makes it lowercase so guesses match.
-// Each round starts with no guesses and wrongCount at zero. Correct letters
-// show up in the word, wrong letters add to the drawing. You get six wrong
-// guesses before you lose. Repeated guesses and other input dont count.
-//
-// playAgain is a boolean, it can be true or false. True keeps the game going
-// and answering y, upper or lower case, lets you start another round. The win
-// and loss totals stay between rounds but the guesses start over for each word.
-// getPlayerGuess returns true if the letter is in the word and false if not.
-// The ! before it means not, so a false answer adds to wrongCount. isWordGuessed
-// checks if all the letters were found. The || means or. Continue asks again
-// and break ends the round.
-//
-// main starts the game, reads the words and runs rounds. args could hold
-// extra info when starting the program but this game does not use it.
-// printHangedMan uses wrongCount to decide what parts of the drawing to show.
-// getPlayerGuess uses keyboard to read input, word is the answer and
-// playerGuesses keeps track of letters you already tried. trim takes off
-// spaces at the ends. toLowerCase makes the guess lowercase. It only allows
-// one letter. charAt(0) gets the first character, at spot zero, after checking
-// the input. Character.isLetter checks that it is a letter. It rejects repeats
-// and returns true if that letter is in the word.
-// printWordState gets the answer word and playerGuesses list. It shows letters
-// you got and blanks for the rest.
-// isWordGuessed also gets the word and playerGuesses list. It checks all the
-// letters and returns true when you got them all.
+// at a time. You can play again and it keeps your wins and losses its hangman.
+//How does it work?
+//First we need to declare a throw becuase their could be the error that java cant find the file
+//so we need to tell it that that can happen then we have 2 scanners 1 that reads the file and the the other that takes user input. 
+//Then we create an ArrayList for stuff to be put into. Then the way the arraylist gets filled is that it checks to see if the file has anpother line
+//if the file has more stuff then it will, keep going this means that the code instead of the while loop words.add will esentially take those words that ot keeps
+//finding on the next line and so on and place then in the arraylist called words. Then we get into the actual main game with while (playTrue)
+//what this does it basiclaly if playTrue is equivalent to true then it will execute the while loop adding replayability to a boolean.
+//Then we call 2 functions and give those 2 the arguemnts of the wring county and the word and player guesses an they ecept them with their function parameters
+//Then we run some logic inside of the main while loop that comtunously checks for victory/losses and if the wrong cunty or victory count go to the
+//right number then th user wins/loses the game we can also assign wrongCount which i will cpme back to later as it concerns one of the functipns.
+//Then we run the drawing of the hangman logic which based on how hiugh the wrong count is means how much of the hangman the game will draw and when it 
+//reaches to being fully drawn then it is game over. Now we arrive at our first function which is a boolean this is becuase this fumction deals with only
+//2 things did the user input a correct letter true or false which is why a boolean is used and why it needs those parameters so it isnt blind
+//It goes insid eof a while loop to the entriety of the word instead of just 1 letter as you dont needf to enter the lette itr in the correct order
+//It first checks if the users guess is valid by seeing if it what they entered doesnt have a length of 1 or if isnt a letter if they do ented an incorect it simplies continue
+//back to the begigning and they try again. When they type in a correct guess it then checks from a list of allthe llters that you have submitted into the prgam
+//and it checks if u have typed that ellrer again. If yoy have then it writes the message that you have already submitted that letter. However
+//if you havnt enterdd a a repeat or a non char then it will fially take you to the last step where it will add your guess to the letter "list" for future guesses
+//  Then it will be return back at its index
+
 package Hangman;
 
 import java.io.File;
@@ -54,6 +48,7 @@ public class Hangman {
         Random rand = new Random();
         int victoryCount = 0;
         int defeatCount = 0;
+        
         boolean playAgain = true;
 
         while (playAgain) {
@@ -72,6 +67,7 @@ public class Hangman {
                 }
 
                 if (!getPlayerGuess(keyboard, word, playerGuesses)) {
+                    System.out.println("That letter is incorrect");
                     wrongCount++;
                 }
 
@@ -94,25 +90,40 @@ public class Hangman {
     public static void printHangedMan(int wrongCount) {
         System.out.println("  +---+");
         System.out.println("  |   |");
-        if (wrongCount >= 1) {
+        if (wrongCount >= 1) 
+        {
             System.out.println("  |   O");
-        } else {
+        } 
+        else
+        {
             System.out.println("  |");
         }
-        if (wrongCount >= 4) {
+        if (wrongCount >= 4) 
+        {
             System.out.println("  |  /|\\");
-        } else if (wrongCount >= 3) {
+        } 
+        else if (wrongCount >= 3)
+        {
             System.out.println("  |  /|");
-        } else if (wrongCount >= 2) {
+        } 
+        else if (wrongCount >= 2) 
+        {
             System.out.println("  |   |");
-        } else {
+        } 
+        else 
+        {
             System.out.println("  |");
         }
-        if (wrongCount >= 6) {
+        if (wrongCount >= 6)
+        {
             System.out.println("  |  / \\");
-        } else if (wrongCount >= 5) {
+        } 
+        else if (wrongCount >= 5) 
+        {
             System.out.println("  |  /");
-        } else {
+        } 
+        else 
+        {
             System.out.println("  |");
         }
         System.out.println("  +-----+");
@@ -133,9 +144,10 @@ public class Hangman {
                 System.out.println("You have already guessed that letter.");
                 continue;
             }
-
+            
             playerGuesses.add(letter);
             return word.indexOf(letter) >= 0;
+
         }
     }
 
