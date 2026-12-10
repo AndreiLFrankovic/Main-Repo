@@ -10,7 +10,6 @@ public class Screen {
         int boardHeight = boardWidth;
         JFrame frame = new JFrame("Snake");
         frame.setVisible(true);
-        frame.add(new SnakeGame(boardWidth, boardHeight));
         frame.setSize(boardWidth, boardHeight);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);

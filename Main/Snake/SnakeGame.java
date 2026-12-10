@@ -148,7 +148,8 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
                 gameOver = true;
             }
         }
-        if (snakeHead.x * tileSize < 0 || snakeHead.x * tileSize > boardWidth || snakeHead.y * tileSize < 0 || snakeHead.y * tileSize > boardWidth)
+        if (snakeHead.x < 0 || snakeHead.x >= boardWidth / tileSize
+                || snakeHead.y < 0 || snakeHead.y >= boardHeight / tileSize)
         {
             gameOver = true;
         }
