@@ -7,13 +7,13 @@
 // at a time. You can play again and it keeps your wins and losses its hangman.
 //How does it work?
 //First we need to declare a throw becuase their could be the error that java cant find the file
-//so we need to tell it that that can happen then we have 2 scanners 1 that reads the file and the the other that takes user input. 
+//then we have 2 scanners 1 that reads the file and the the other that takes user input. 
 //Then we create an ArrayList for stuff to be put into. Then the way the arraylist gets filled is that it checks to see if the file has anpother line
 //if the file has more stuff then it will, keep going this means that the code instead of the while loop words.add will esentially take those words that ot keeps
 //finding on the next line and so on and place then in the arraylist called words. Then we get into the actual main game with while (playTrue)
-//what this does it basiclaly if playTrue is equivalent to true then it will execute the while loop adding replayability to a boolean.
+//what this does it basiclaly if playTrue is equivalent to true then it will execute the while loop paried with the replay question it gives replayability to the game.
 //Then we call 2 functions and give those 2 the arguemnts of the wring county and the word and player guesses an they ecept them with their function parameters
-//Then we run some logic inside of the main while loop that comtunously checks for victory/losses and if the wrong cunty or victory count go to the
+//Then we run some logic inside of the main while loop that comtunously checks for victory/losses and if the wrong cunty which counts valid letter guesses tha arnt inor victory count go to the
 //right number then th user wins/loses the game we can also assign wrongCount which i will cpme back to later as it concerns one of the functipns.
 //Then we run the drawing of the hangman logic which based on how hiugh the wrong count is means how much of the hangman the game will draw and when it 
 //reaches to being fully drawn then it is game over. Now we arrive at our first function which is a boolean this is becuase this fumction deals with only
@@ -23,7 +23,10 @@
 //back to the begigning and they try again. When they type in a correct guess it then checks from a list of allthe llters that you have submitted into the prgam
 //and it checks if u have typed that ellrer again. If yoy have then it writes the message that you have already submitted that letter. However
 //if you havnt enterdd a a repeat or a non char then it will fially take you to the last step where it will add your guess to the letter "list" for future guesses
-//  Then it will be return back at its index
+//  Then it will be return back at its index, when I mentiond list for char its actually just a char variable.
+//Finally we have the last boolean in the code what this does is it checks the users guess, the lsit of words etc
+//after chekcing it will return false if not evryting eadds up emning they hat won but if it returns true
+//the user has won the game
 
 package Hangman;
 
