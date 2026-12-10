@@ -5,7 +5,12 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
-
+//Things to add:
+//Play Again Option
+//Highscors in the top left
+//Make it so that apples cant spawn on snake
+//Make the borders acutally work
+//Make 9t so that go right then hiting lefr doesnt make it so thaty they cant go stargith back on themselves
 public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     private class Tile 
     {

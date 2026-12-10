@@ -48,7 +48,7 @@ package TypingSpeedTester;
 ///the extra a then the return will do some more math basically if it exoect cat and the user tpes ca then the loop stops becuasde expect.length( )-1 
 /// // is for the t thats gone. and the other one is 0 as it returns 1 mistake. then it rpitns wevrything out and adds to thr scote
 /// how this worls is that it chwcks if the lost contains stuff and if it jhas tuff then ti gor thriga for loop and put the curent score
-/// in the score variable and its printed
+/// in the score variable and its printed.
 
 import java.util.concurrent.TimeUnit;
 import java.util.Scanner;
