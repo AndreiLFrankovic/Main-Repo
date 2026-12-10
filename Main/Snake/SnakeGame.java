@@ -6,11 +6,9 @@ import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
 //Things to add:
-//Play Again Option
 //Highscors in the top left
 //Make it so that apples cant spawn on snake
 //Make the borders acutally work
-//Make 9t so that go right then hiting lefr doesnt make it so thaty they cant go stargith back on themselves
 public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     private class Tile 
     {
@@ -96,6 +94,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         {
             g.setColor(Color.red);
             g.drawString("Game Over: " + String.valueOf(snakeBody.size()), tileSize -16, tileSize);
+            g.drawString("Press R to play again", tileSize -16, tileSize + 20);
 
         }
         else
@@ -165,6 +164,13 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     }
       @Override
     public void keyReleased(KeyEvent e) {
+          if (gameOver) {
+              if (e.getKeyCode() == KeyEvent.VK_R) {
+                  restartGame();
+              }
+              return;
+          }
+
         if (e.getKeyCode() == KeyEvent.VK_W && velocityY != 1)
         {
             velocityX = 0;
@@ -175,16 +181,28 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
             velocityX = 0;
             velocityY = 1;
         }
-         if (e.getKeyCode() == KeyEvent.VK_D && velocityX != 1)
+         if (e.getKeyCode() == KeyEvent.VK_D && velocityX != -1)
         {
             velocityX = 1;
             velocityY = 0;
         }
-          if (e.getKeyCode() == KeyEvent.VK_A && velocityX != -1)
+          if (e.getKeyCode() == KeyEvent.VK_A && velocityX != 1)
         {
             velocityX = -1;
             velocityY = 0;
         }
+    }
+
+    private void restartGame() {
+        snakeHead.x = 5;
+        snakeHead.y = 5;
+        snakeBody.clear();
+        velocityX = 0;
+        velocityY = 0;
+        gameOver = false;
+        placeFood();
+        gameLoop.start();
+        repaint();
     }
     
     //unnecessary
