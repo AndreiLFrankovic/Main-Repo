@@ -3,6 +3,8 @@ package RPG;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public class Menu {
 
@@ -32,6 +34,12 @@ public class Menu {
         snakeFrame.setLocationRelativeTo(null);
         snakeFrame.setResizable(false);
         snakeFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        snakeFrame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowActivated(WindowEvent e) {
+                snakeGame.requestFocusInWindow();
+            }
+        });
         snakeFrame.setVisible(true);
         snakeGame.requestFocusInWindow();
     }

@@ -20,11 +20,14 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     int boardHeight;
     int tileSize = 25;
 
-    Tile snakeHead;
+    Tile playerOne;
+    Tile playerTwo;
 
     Timer gameLoop;
-    int velocityX;
-    int velocityY;
+    int playerOneVelocityX;
+    int playerOneVelocityY;
+    int playerTwoVelocityX;
+    int playerTwoVelocityY;
     boolean gameOver = false;   
 
     RPG(int boardWidth, int boardHeight) {
@@ -36,10 +39,13 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
         addKeyListener(this);
         setFocusable(true);
 
-        snakeHead = new Tile(5, 5);
+        playerOne = new Tile(5, 5);
+        playerTwo = new Tile(10,10);
 
-        velocityX = 0;
-        velocityY = 0;
+        playerOneVelocityX = 0;
+        playerOneVelocityY = 0;
+        playerTwoVelocityX = 0;
+        playerTwoVelocityY = 0;
 
         gameLoop = new Timer(100, this);
         gameLoop.start();
@@ -54,12 +60,16 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     public void draw(Graphics g) 
     {
         g.setColor(new Color(0, 70, 0));
-        g.fill3DRect(snakeHead.x * tileSize, snakeHead.y * tileSize, tileSize, tileSize, true);
+        g.fill3DRect(playerOne.x * tileSize, playerOne.y * tileSize, tileSize, tileSize, true);
+        g.setColor(Color.CYAN);
+        g.fill3DRect(playerTwo.x * tileSize, playerTwo.y * tileSize, tileSize, tileSize, true);
 
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.PLAIN, 16));
+        g.drawString("Player 1: WASD   Player 2: I=up O=down P=right L=left", 10, boardHeight - 10);
         if (gameOver)
         {
             g.setColor(Color.red);
-            g.setFont(new Font("Arial", Font.PLAIN, 16));
             g.drawString("Game Over", tileSize - 16, tileSize);
             g.drawString("Press R to play again", tileSize - 16, tileSize + 20);
         }
@@ -67,14 +77,21 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
 
     public void move()
     {
-        snakeHead.x += velocityX;
-        snakeHead.y += velocityY;
+        playerOne.x += playerOneVelocityX;
+        playerOne.y += playerOneVelocityY;
+        playerTwo.x += playerTwoVelocityX;
+        playerTwo.y += playerTwoVelocityY;
 
-        if (snakeHead.x < 0 || snakeHead.x >= boardWidth / tileSize
-                || snakeHead.y < 0 || snakeHead.y >= boardHeight / tileSize)
+        if (isOutOfBounds(playerOne) || isOutOfBounds(playerTwo))
         {
             gameOver = true;
         }
+    }
+
+    private boolean isOutOfBounds(Tile player)
+    {
+        return player.x < 0 || player.x >= boardWidth / tileSize
+                || player.y < 0 || player.y >= boardHeight / tileSize;
     }
 
     @Override
@@ -88,7 +105,7 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     }
 
     @Override
-    public void keyReleased(KeyEvent e) {
+    public void keyPressed(KeyEvent e) {
         if (gameOver) {
             if (e.getKeyCode() == KeyEvent.VK_R) {
                 restartGame();
@@ -96,40 +113,64 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
             return;
         }
 
-        if (e.getKeyCode() == KeyEvent.VK_W && velocityY != 1)
+        if (e.getKeyCode() == KeyEvent.VK_W && playerOneVelocityY != 1)
         {
-            velocityX = 0;
-            velocityY = -1;
+            playerOneVelocityX = 0;
+            playerOneVelocityY = -1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_S && velocityY != -1)
+        if (e.getKeyCode() == KeyEvent.VK_S && playerOneVelocityY != -1)
         {
-            velocityX = 0;
-            velocityY = 1;
+            playerOneVelocityX = 0;
+            playerOneVelocityY = 1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_D && velocityX != -1)
+        if (e.getKeyCode() == KeyEvent.VK_D && playerOneVelocityX != -1)
         {
-            velocityX = 1;
-            velocityY = 0;
+            playerOneVelocityX = 1;
+            playerOneVelocityY = 0;
         }
-        if (e.getKeyCode() == KeyEvent.VK_A && velocityX != 1)
+        if (e.getKeyCode() == KeyEvent.VK_A && playerOneVelocityX != 1)
         {
-            velocityX = -1;
-            velocityY = 0;
+            playerOneVelocityX = -1;
+            playerOneVelocityY = 0;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_I && playerTwoVelocityY != 1)
+        {
+            playerTwoVelocityX = 0;
+            playerTwoVelocityY = -1;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_O && playerTwoVelocityY != -1)
+        {
+            playerTwoVelocityX = 0;
+            playerTwoVelocityY = 1;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_P && playerTwoVelocityX != -1)
+        {
+            playerTwoVelocityX = 1;
+            playerTwoVelocityY = 0;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_L && playerTwoVelocityX != 1)
+        {
+            playerTwoVelocityX = -1;
+            playerTwoVelocityY = 0;
         }
     }
 
+    @Override
+    public void keyReleased(KeyEvent e) {}
+
     private void restartGame() {
-        snakeHead.x = 5;
-        snakeHead.y = 5;
-        velocityX = 0;
-        velocityY = 0;
+        playerOne.x = 5;
+        playerOne.y = 5;
+        playerTwo.x = 10;
+        playerTwo.y = 10;
+        playerOneVelocityX = 0;
+        playerOneVelocityY = 0;
+        playerTwoVelocityX = 0;
+        playerTwoVelocityY = 0;
         gameOver = false;
         gameLoop.start();
         repaint();
     }
-
-    @Override
-    public void keyPressed(KeyEvent e) {}
 
     @Override
     public void keyTyped(KeyEvent e) {}
