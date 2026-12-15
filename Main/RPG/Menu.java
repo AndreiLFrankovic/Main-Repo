@@ -15,13 +15,22 @@ public class Menu {
     private static boolean pawn1 = false;
     private static boolean bishop1 = false;
     private static boolean secret1 = false;
+    private static boolean knight2 = false;
+    private static boolean king2 = false;
+    private static boolean queen2 = false;
+    private static boolean rook2 = false;
+    private static boolean pawn2 = false;
+    private static boolean bishop2 = false;
+    private static boolean secret2 = false;
 
     public static void main(String[] args) {
         int boardWidth = 600;
         int boardHeight = boardWidth;
         JFrame frame = new JFrame("RPG");
         JPanel rpgPanel = new JPanel();
-       
+        JButton Hi = new JButton("Player One Selection Choices:");
+        JButton Hi2 = new JButton("Player Two Selection Choices:");
+
         JButton Knight = new JButton("Knight");
         JButton King = new JButton("King");
         JButton Queen = new JButton("Queen");
@@ -29,7 +38,14 @@ public class Menu {
         JButton Pawn = new JButton("Pawn");
         JButton Bishop = new JButton("Bishop");
         JButton Secret = new JButton("       ");
-
+         JButton Knight2 = new JButton("Knight");
+        JButton King2 = new JButton("King");
+        JButton Queen2 = new JButton("Queen");
+        JButton Rook2 = new JButton("Rook");
+        JButton Pawn2 = new JButton("Pawn");
+        JButton Bishop2 = new JButton("Bishop");
+        JButton Secret2 = new JButton("       ");
+        JButton Run = new JButton("When both player have picked there options please click this button to start");
         Knight.addActionListener(e -> PickCharKnight());
         Queen.addActionListener(e -> PickCharQueen());
         King.addActionListener(e -> PickCharKing());
@@ -38,6 +54,16 @@ public class Menu {
         Pawn.addActionListener(e -> PickCharPawn());
         Secret.addActionListener(e -> PickCharSecret());
 
+        Knight2.addActionListener(e -> PickCharKnight2());
+        Queen2.addActionListener(e -> PickCharQueen2());
+        King2.addActionListener(e -> PickCharKing2());
+        Rook2.addActionListener(e -> PickCharRook2());
+        Bishop2.addActionListener(e -> PickCharBishop2());
+        Pawn2.addActionListener(e -> PickCharPawn2());
+        Secret2.addActionListener(e -> PickCharSecret2());
+        Run.addActionListener(e -> openSnakeGame(boardWidth, boardHeight));
+
+        rpgPanel.add(Hi);
         rpgPanel.add(Knight);
         rpgPanel.add(Queen);
         rpgPanel.add(Rook);
@@ -45,7 +71,15 @@ public class Menu {
         rpgPanel.add(King);
         rpgPanel.add(Pawn);
         rpgPanel.add(Secret);
-
+        rpgPanel.add(Hi2);
+         rpgPanel.add(Knight2);
+        rpgPanel.add(Queen2);
+        rpgPanel.add(Rook2);
+        rpgPanel.add(Bishop2);
+        rpgPanel.add(King2);
+        rpgPanel.add(Pawn2);
+        rpgPanel.add(Secret2);
+        rpgPanel.add(Run);
         frame.add(rpgPanel);
         frame.setSize(boardWidth, boardHeight);
         frame.setLocationRelativeTo(null);
@@ -89,6 +123,63 @@ public class Menu {
         pawn1 = true;
     }
 
+    public static String getPlayerOneSelection() {
+        if (knight1) return "Knight";
+        if (king1) return "King";
+        if (queen1) return "Queen";
+        if (rook1) return "Rook";
+        if (pawn1) return "Pawn";
+        if (bishop1) return "Bishop";
+        if (secret1) return "Secret";
+        return null;
+    }
+
+    public static String getPlayerTwoSelection() {
+        if (knight2) return "Knight";
+        if (king2) return "King";
+        if (queen2) return "Queen";
+        if (rook2) return "Rook";
+        if (pawn2) return "Pawn";
+        if (bishop2) return "Bishop";
+        if (secret2) return "Secret";
+        return null;
+    }
+
+    //hIDFJBFAJHKGAFEBJKLVSDNKJL;VSZDJKNL;SVDJNL;BVSDJB,H.SDVBJM,SDG
+    public static void PickCharKnight2() {
+        clearClasses2();
+        knight2 = true;
+    }
+
+    public static void PickCharKing2() {
+        clearClasses2();
+        king2 = true;
+    }
+
+    public static void PickCharQueen2() {
+        clearClasses2();
+        queen2 = true;
+    }
+
+    public static void PickCharRook2() {
+        clearClasses2();
+        rook2 = true;
+    }
+
+    public static void PickCharSecret2() {
+        clearClasses2();
+        secret2 = true;
+    }
+
+    public static void PickCharBishop2() {
+        clearClasses2();
+        bishop2 = true;
+    }
+
+    public static void PickCharPawn2() {
+        clearClasses2();
+        pawn2 = true;
+    }
     private static void clearClasses() {
         knight1 = false;
         king1 = false;
@@ -97,6 +188,15 @@ public class Menu {
         pawn1 = false;
         bishop1 = false;
         secret1 = false;
+    }
+     private static void clearClasses2() {
+        knight2 = false;
+        king2 = false;
+        queen2 = false;
+        rook2 = false;
+        pawn2 = false;
+        bishop2 = false;
+        secret2 = false;
     }
     private static void openSnakeGame(int boardWidth, int boardHeight) {
         JFrame snakeFrame = new JFrame("RPG");
