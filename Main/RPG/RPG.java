@@ -28,8 +28,8 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     int playerOneVelocityY;
     int playerTwoVelocityX;
     int playerTwoVelocityY;
-    boolean gameOver = false;   
-
+    boolean gameOver1 = false;   
+    boolean gameOver2 = false;
     RPG(int boardWidth, int boardHeight) {
         this.boardWidth = boardWidth;
         this.boardHeight = boardHeight;
@@ -66,11 +66,17 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
 
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.PLAIN, 16));
-        g.drawString("Player 1: WASD   Player 2: I=up O=down P=right L=left", 10, boardHeight - 10);
-        if (gameOver)
+        g.drawString("Player 1: WASD   Player 2: I=up K=down L=right J=left", 10, boardHeight - 10);
+        if (gameOver1)
         {
             g.setColor(Color.red);
-            g.drawString("Game Over", tileSize - 16, tileSize);
+            g.drawString("Game Over: Player 1 Lost", tileSize - 16, tileSize);
+            g.drawString("Press R to play again", tileSize - 16, tileSize + 20);
+        }
+        if (gameOver2)
+        {
+            g.setColor(Color.red);
+            g.drawString("Game Over: PLayer 2 Lost", tileSize - 16, tileSize);
             g.drawString("Press R to play again", tileSize - 16, tileSize + 20);
         }
     }
@@ -82,12 +88,19 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
         playerTwo.x += playerTwoVelocityX;
         playerTwo.y += playerTwoVelocityY;
 
-        if (isOutOfBounds(playerOne) || isOutOfBounds(playerTwo))
+        if (isOutOfBounds(playerOne))
         {
-            gameOver = true;
+            gameOver1 = true;
+        }
+        if (isOutOfBounds(playerTwo))
+        {
+            gameOver2 = true;
         }
     }
+    public void LightAttack()
+    {
 
+    }
     private boolean isOutOfBounds(Tile player)
     {
         return player.x < 0 || player.x >= boardWidth / tileSize
@@ -98,7 +111,11 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     public void actionPerformed(ActionEvent e) {
         move();
         repaint();
-        if (gameOver)
+        if (gameOver1)
+        {
+            gameLoop.stop();
+        }
+        if (gameOver2)
         {
             gameLoop.stop();
         }
@@ -106,49 +123,79 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        if (gameOver) {
+        if (gameOver1) {
             if (e.getKeyCode() == KeyEvent.VK_R) {
                 restartGame();
             }
             return;
         }
+         if (gameOver2) {
+            if (e.getKeyCode() == KeyEvent.VK_R) {
+                restartGame();
+            }
+            return;
+        }
+        if(e.getKeyCode() == KeyEvent.VK_E)
+        {
+            
+        }
+        if(e.getKeyCode() == KeyEvent.VK_Q)
+        {
+            LightAttack();
+        }
+        if(e.getKeyCode() == KeyEvent.VK_U)
+        {
+            LightAttack();
+        }
+        if(e.getKeyCode() == KeyEvent.VK_O)
+        {
 
-        if (e.getKeyCode() == KeyEvent.VK_W && playerOneVelocityY != 1)
+        }
+        if(e.getKeyCode() == KeyEvent.VK_R)
+        {
+
+        }
+        if(e.getKeyCode() == KeyEvent.VK_P)
+        {
+
+        }
+
+        if (e.getKeyCode() == KeyEvent.VK_W)
         {
             playerOneVelocityX = 0;
             playerOneVelocityY = -1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_S && playerOneVelocityY != -1)
+        if (e.getKeyCode() == KeyEvent.VK_S)
         {
             playerOneVelocityX = 0;
             playerOneVelocityY = 1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_D && playerOneVelocityX != -1)
+        if (e.getKeyCode() == KeyEvent.VK_D)
         {
             playerOneVelocityX = 1;
             playerOneVelocityY = 0;
         }
-        if (e.getKeyCode() == KeyEvent.VK_A && playerOneVelocityX != 1)
+        if (e.getKeyCode() == KeyEvent.VK_A )
         {
             playerOneVelocityX = -1;
             playerOneVelocityY = 0;
         }
-        if (e.getKeyCode() == KeyEvent.VK_I && playerTwoVelocityY != 1)
+        if (e.getKeyCode() == KeyEvent.VK_I)
         {
             playerTwoVelocityX = 0;
             playerTwoVelocityY = -1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_O && playerTwoVelocityY != -1)
+        if (e.getKeyCode() == KeyEvent.VK_K)
         {
             playerTwoVelocityX = 0;
             playerTwoVelocityY = 1;
         }
-        if (e.getKeyCode() == KeyEvent.VK_P && playerTwoVelocityX != -1)
+        if (e.getKeyCode() == KeyEvent.VK_L)
         {
             playerTwoVelocityX = 1;
             playerTwoVelocityY = 0;
         }
-        if (e.getKeyCode() == KeyEvent.VK_L && playerTwoVelocityX != 1)
+        if (e.getKeyCode() == KeyEvent.VK_J)
         {
             playerTwoVelocityX = -1;
             playerTwoVelocityY = 0;
@@ -167,7 +214,8 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
         playerOneVelocityY = 0;
         playerTwoVelocityX = 0;
         playerTwoVelocityY = 0;
-        gameOver = false;
+        gameOver1 = false;
+        gameOver2 = false;
         gameLoop.start();
         repaint();
     }
