@@ -61,7 +61,18 @@ public class Menu {
         Bishop2.addActionListener(e -> PickCharBishop2());
         Pawn2.addActionListener(e -> PickCharPawn2());
         Secret2.addActionListener(e -> PickCharSecret2());
-        Run.addActionListener(e -> openSnakeGame(boardWidth, boardHeight));
+        Run.addActionListener(e -> {
+            String playerOneSelection = getPlayerOneSelection();
+            String playerTwoSelection = getPlayerTwoSelection();
+            if (playerOneSelection == null || playerTwoSelection == null) {
+                javax.swing.JOptionPane.showMessageDialog(frame,
+                        "Both players must choose a class before starting.");
+                return;
+            }
+            openSnakeGame(boardWidth, boardHeight,
+                    knight1, knight2, king2, king1, queen1, queen2, rook1, rook2,
+                    pawn1, pawn2, bishop1, bishop2, secret1, secret2);
+        });
 
         rpgPanel.add(Hi);
         rpgPanel.add(Knight);
@@ -198,9 +209,12 @@ public class Menu {
         bishop2 = false;
         secret2 = false;
     }
-    private static void openSnakeGame(int boardWidth, int boardHeight) {
+    private static void openSnakeGame(int boardWidth, int boardHeight, boolean knight1, boolean knight2,
+            boolean king2, boolean king1, boolean queen1, boolean queen2, boolean rook1, boolean rook2,
+            boolean pawn1, boolean pawn2, boolean bishop1, boolean bishop2, boolean secret1, boolean secret2) {
         JFrame snakeFrame = new JFrame("RPG");
-        RPG snakeGame = new RPG(boardWidth, boardHeight);
+        RPG snakeGame = new RPG(boardWidth, boardHeight, knight1, knight2, king2, king1, queen1, queen2,
+                rook1, rook2, pawn1, pawn2, bishop1, bishop2, secret1, secret2);
         snakeFrame.add(snakeGame);
         snakeFrame.pack();
         snakeFrame.setLocationRelativeTo(null);

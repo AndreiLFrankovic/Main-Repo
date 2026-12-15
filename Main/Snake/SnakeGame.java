@@ -5,9 +5,7 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
-//Things to add:
-//Make it so that apples cant spawn on snake
-//Movement bug is till there
+
 public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     private class Tile 
     {
