@@ -47,6 +47,8 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     boolean bishop2;
     boolean secret1;
     boolean secret2;
+    private double specialBar = 0;
+    private double specialBar1 = 0;
     private int playerOneLives = 3;
     private int playerTwoLives = 3;
     private int playerOneFacingX = 1;
@@ -57,8 +59,8 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     private int playerOneSwordY;
     private int playerTwoSwordX;
     private int playerTwoSwordY;
-    private int playerOneSwordLife;
-    private int playerTwoSwordLife;
+    private double playerOneSwordLife;
+    private double playerTwoSwordLife;
     private int playerOneSwordSpeedX;
     private int playerOneSwordSpeedY;
     private int playerTwoSwordSpeedX;
@@ -128,8 +130,10 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
         g.setFont(new Font("Arial", Font.PLAIN, 16));
         g.drawString("Player 1 lives: " + playerOneLives + "    Player 2 lives: "
                 + playerTwoLives, 10, 20);
-        g.drawString("P1: WASD move / Q attack     P2: IJKL move / U attack",
+        
+        g.drawString("P1: WASD move / Q/E/R to attack     P2: IJKL move / U/P/R to attack",
                 10, boardHeight - 10);
+        
         if (gameOver1) {
             g.setColor(Color.RED);
             g.drawString("Game Over: Player 1 Lost", tileSize - 16, tileSize);
@@ -159,6 +163,7 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
         }
         if (playerOneSwordLife > 0) {
             if (playerOneSwordX == playerTwo.x && playerOneSwordY == playerTwo.y) {
+                specialBar1++;
                 playerTwoLives--;
                 playerOneSwordLife = 0;
             } else {
@@ -166,6 +171,8 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
                 playerOneSwordY += playerOneSwordSpeedY;
                 playerOneSwordLife--;
                 if (playerOneSwordX == playerTwo.x && playerOneSwordY == playerTwo.y) {
+                    
+                    specialBar1++;
                     playerTwoLives--;
                     playerOneSwordLife = 0;
                 }
@@ -177,6 +184,7 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
         }
         if (playerTwoSwordLife > 0) {
             if (playerTwoSwordX == playerOne.x && playerTwoSwordY == playerOne.y) {
+                specialBar++;
                 playerOneLives--;
                 playerTwoSwordLife = 0;
             } else {
@@ -184,6 +192,8 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
                 playerTwoSwordY += playerTwoSwordSpeedY;
                 playerTwoSwordLife--;
                 if (playerTwoSwordX == playerOne.x && playerTwoSwordY == playerOne.y) {
+                    
+                    specialBar++;
                     playerOneLives--;
                     playerTwoSwordLife = 0;
                 }
@@ -212,7 +222,7 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
         if (gameOver1 || gameOver2) {
-            if (e.getKeyCode() == KeyEvent.VK_R) {
+            if (e.getKeyCode() == KeyEvent.VK_G) {
                 restartGame();
             }
             return;
@@ -220,27 +230,14 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
 
         if (e.getKeyCode() == KeyEvent.VK_Q) {
             if (knight1) {
-                double stopwatch = LocalTime.now().toNanoOfDay();
-                double stopwatchEnd = LocalTime.now().toNanoOfDay();
-                double timeElapsed = stopwatchEnd - stopwatch;
-                double actualTime = timeElapsed / 1000000000;
+                
                 playerOneSwordX = playerOne.x + playerOneFacingX;
                 playerOneSwordY = playerOne.y + playerOneFacingY;
                 playerOneSwordSpeedX = playerOneFacingX;
                 playerOneSwordSpeedY = playerOneFacingY;
 
-                playerOneSwordLife = 3;
-                if (actualTime <= 3) {
-                    try {
-                        TimeUnit.MILLISECONDS.sleep(300);
-                    } catch (InterruptedException e1) {
-
-                        e1.printStackTrace();
-
-                    }
-                } else {
-                    playerOneSwordLife = 0;
-                }
+                playerOneSwordLife = 1.1;
+            
             }
         }
         if (e.getKeyCode() == KeyEvent.VK_U) {
@@ -252,6 +249,37 @@ public class RPG extends JPanel implements ActionListener, KeyListener {
                 playerTwoSwordLife = 2;
             }
         }
+        if (e.getKeyCode() == KeyEvent.VK_O)
+        {
+            if (knight2)
+            {
+
+            }
+        }
+         if (e.getKeyCode() == KeyEvent.VK_E)
+        {
+            if (knight1)
+            {
+
+            }
+        }
+         if (e.getKeyCode() == KeyEvent.VK_R)
+        {
+            if (knight1)
+            {
+
+            }
+        }
+         if (e.getKeyCode() == KeyEvent.VK_P)
+        {
+            if (knight2)
+            {
+
+            }
+        }
+
+
+
 
         if (e.getKeyCode() == KeyEvent.VK_W) {
             playerOneVelocityX = 0;
